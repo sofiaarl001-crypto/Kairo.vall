@@ -213,8 +213,8 @@
             <div class="relative h-72 overflow-hidden bg-white rounded-[1.5rem] flex items-center justify-center p-2">
                 <img id="anillo-img" src="anillo-1_3.jpg" alt="Anillos Variedad" class="w-full h-full object-contain scale-115 transition-all duration-300">
                 <span class="absolute top-3 left-3 bg-coconutShell text-softDaisy text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">Anillos</span>
-                <button onclick="prevAnillo()" class="absolute left-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❮</button>
-                <button onclick="nextAnillo()" class="absolute right-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❯</button>
+                <button type="button" onclick="prevAnillo(event)" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❮</button>
+                <button type="button" onclick="nextAnillo(event)" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❯</button>
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between">
                 <div>
@@ -223,7 +223,7 @@
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-stone-100">
                     <span class="text-lg font-bold text-coconutShell">4,00 €</span>
-                    <button onclick="addToCart('Anillo', 4.00)" class="bg-coconutShell text-softDaisy px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-dustyCoral hover:text-coconutShell transition-colors shadow-sm">
+                    <button type="button" onclick="addToCart('Anillo', 4.00)" class="bg-coconutShell text-softDaisy px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-dustyCoral hover:text-coconutShell transition-colors shadow-sm cursor-pointer">
                         Agregar al carrito
                     </button>
                 </div>
@@ -235,17 +235,55 @@
             <div class="relative h-72 overflow-hidden bg-white rounded-[1.5rem] flex items-center justify-center p-2">
                 <img id="pulsera-img" src="set-1.jpg" alt="Sets de Pulseras" class="w-full h-full object-contain scale-115 transition-all duration-300">
                 <span class="absolute top-3 left-3 bg-softDaisy text-coconutShell text-xs font-bold px-3 py-1 rounded-full border border-coconutShell/20 shadow-sm z-10">Pulseras</span>
-                <button onclick="prevPulsera()" class="absolute left-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❮</button>
-                <button onclick="nextPulsera()" class="absolute right-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❯</button>
+                <button type="button" onclick="prevPulsera(event)" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❮</button>
+                <button type="button" onclick="nextPulsera(event)" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❯</button>
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between">
                 <div>
-                    <h3 class="text-xl font-bold text-coconutShell mb-1">Set de Pulseras Anchas</h3>
-                    <p class="text-coconutShell/70 text-sm mb-4">Espectacular juego de brazaletes combinados. ¡Desliza para ver los sets!</p>
+                    <h3 id="pulsera-title" class="text-xl font-bold text-coconutShell mb-1">Set de Pulseras Anchas</h3>
+                    <p id="pulsera-desc" class="text-coconutShell/70 text-sm mb-4">Espectacular juego de brazaletes combinados. ¡Desliza para ver los sets!</p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                    <span id="pulsera-price" class="text-lg font-bold text-coconutShell">10,00 €</span>
+                    <button id="pulsera-add-btn" type="button" onclick="addCurrentPulseraToCart()" class="bg-softDaisy text-coconutShell px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-coconutShell hover:text-softDaisy transition-colors border border-coconutShell/20 shadow-sm cursor-pointer">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 flex flex-col group p-2" data-category="pulseras">
+            <div class="relative h-72 overflow-hidden bg-white rounded-[1.5rem] flex items-center justify-center p-2">
+                <img src="image.jpg" alt="Pulseras Onduladas en Resina y Dorado" class="w-full h-full object-contain scale-115 group-hover:scale-125 transition-transform duration-500">
+                <span class="absolute top-3 left-3 bg-softDaisy text-coconutShell text-xs font-bold px-3 py-1 rounded-full border border-coconutShell/20 shadow-sm z-10">Pulseras</span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-coconutShell mb-1">Pulseras Onduladas en Resina y Dorado</h3>
+                    <p class="text-coconutShell/70 text-sm mb-4">Brazaletes con silueta ondulada en tono pastel, dorado brillante y vinotinto.</p>
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-stone-100">
                     <span class="text-lg font-bold text-coconutShell">10,00 €</span>
-                    <button onclick="addToCart('Set de Pulseras Anchas', 10.00)" class="bg-softDaisy text-coconutShell px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-coconutShell hover:text-softDaisy transition-colors border border-coconutShell/20 shadow-sm">
+                    <button type="button" onclick="addToCart('Pulseras Onduladas en Resina y Dorado', 10.00)" class="bg-softDaisy text-coconutShell px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-coconutShell hover:text-softDaisy transition-colors border border-coconutShell/20 shadow-sm cursor-pointer">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 flex flex-col group p-2" data-category="pulseras">
+            <div class="relative h-72 overflow-hidden bg-white rounded-[1.5rem] flex items-center justify-center p-2">
+                <img src="pulseras.jpg" alt="Set de Pulseras Marmoladas Ámbar y Crema" class="w-full h-full object-contain scale-115 group-hover:scale-125 transition-transform duration-500">
+                <span class="absolute top-3 left-3 bg-softDaisy text-coconutShell text-xs font-bold px-3 py-1 rounded-full border border-coconutShell/20 shadow-sm z-10">Pulseras</span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-coconutShell mb-1">Set de Pulseras Marmoladas Ámbar y Crema</h3>
+                    <p class="text-coconutShell/70 text-sm mb-4">Brazaletes anchos en tonos ámbar, crema y arena con acabado marmolado.</p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                    <span class="text-lg font-bold text-coconutShell">10,00 €</span>
+                    <button type="button" onclick="addToCart('Set de Pulseras Marmoladas Ámbar y Crema', 10.00)" class="bg-softDaisy text-coconutShell px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-coconutShell hover:text-softDaisy transition-colors border border-coconutShell/20 shadow-sm cursor-pointer">
                         Agregar al carrito
                     </button>
                 </div>
@@ -424,22 +462,23 @@
             </div>
         </div>
 
-        <!-- EARCuffs -->
+        <!-- EARCUFFS (CARRUSEL INTERACTIVO) -->
         <div class="product-card bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 flex flex-col group p-2" data-category="zarcillos">
             <div class="relative h-72 overflow-hidden bg-white rounded-[1.5rem] flex items-center justify-center p-2">
-                <img id="earcuff-img" src="11.jpg" alt="Earcuffs Variedad" class="w-full h-full object-contain scale-115 transition-all duration-300">
-                <span class="absolute top-3 left-3 bg-coconutShell text-softDaisy text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">Zarcillos</span>
-                <button onclick="prevEarcuff()" class="absolute left-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❮</button>
-                <button onclick="nextEarcuff()" class="absolute right-2 bg-white/80 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow">❯</button>
+                <img id="earcuff-img" src="11.jpg" alt="Earcuff Plateado Acanalado" class="w-full h-full object-contain scale-115 transition-all duration-300">
+                <span class="absolute top-3 left-3 bg-coconutShell text-softDaisy text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">Earcuffs</span>
+                <span id="earcuff-counter" class="absolute top-3 right-3 bg-white/90 text-coconutShell text-xs font-bold px-2.5 py-1 rounded-full shadow z-10">1 / 10</span>
+                <button type="button" onclick="prevEarcuff(event)" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❮</button>
+                <button type="button" onclick="nextEarcuff(event)" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white text-coconutShell w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors shadow cursor-pointer">❯</button>
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between">
                 <div>
-                    <h3 class="text-xl font-bold text-coconutShell mb-1">Earcuff (Variedad de Modelos)</h3>
-                    <p class="text-coconutShell/70 text-sm mb-4">Modernos earcuffs metalizados y texturizados sin perforación. ¡Desliza para ver todos los diseños!</p>
+                    <h3 id="earcuff-title" class="text-xl font-bold text-coconutShell mb-1">Earcuff Plateado Acanalado</h3>
+                    <p id="earcuff-desc" class="text-coconutShell/70 text-sm mb-4">Sin perforación. ¡Desliza con las flechas para ver los 10 modelos!</p>
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-stone-100">
-                    <span class="text-lg font-bold text-coconutShell">3,00 €</span>
-                    <button onclick="addToCart('Earcuff', 3.00)" class="bg-coconutShell text-softDaisy px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-dustyCoral hover:text-coconutShell transition-colors shadow-sm">
+                    <span id="earcuff-price" class="text-lg font-bold text-coconutShell">3,00 €</span>
+                    <button id="earcuff-add-btn" type="button" onclick="addCurrentEarcuffToCart()" class="bg-coconutShell text-softDaisy px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-dustyCoral hover:text-coconutShell transition-colors shadow-sm cursor-pointer">
                         Agregar al carrito
                     </button>
                 </div>
@@ -1152,57 +1191,183 @@
     ];
     let currentAnilloIndex = 0;
 
-    function nextAnillo() {
+    function nextAnillo(e) {
+        if (e) e.stopPropagation();
         currentAnilloIndex = (currentAnilloIndex + 1) % anilloImages.length;
         document.getElementById('anillo-img').src = anilloImages[currentAnilloIndex];
     }
 
-    function prevAnillo() {
+    function prevAnillo(e) {
+        if (e) e.stopPropagation();
         currentAnilloIndex = (currentAnilloIndex - 1 + anilloImages.length) % anilloImages.length;
         document.getElementById('anillo-img').src = anilloImages[currentAnilloIndex];
     }
 
     // Galería deslizante para Pulseras (Sets)
-    const pulseraImages = [
-        "set-1.jpg",
-        "set-2.jpg",
-        "set-3.jpg"
+    const pulseraItems = [
+        {
+            src: "set-1.jpg",
+            name: "Set de Pulseras Anchas (Set 1)",
+            desc: "Espectacular juego de brazaletes combinados. ¡Desliza para ver los sets!",
+            price: 10.00
+        },
+        {
+            src: "set-2.jpg",
+            name: "Set de Pulseras Anchas (Set 2)",
+            desc: "Combinación moderna de brazaletes anchos para tu look.",
+            price: 10.00
+        },
+        {
+            src: "set-3.jpg",
+            name: "Set de Pulseras Anchas (Set 3)",
+            desc: "Estilo versátil y llamativo con brazaletes en tendencia.",
+            price: 10.00
+        },
+        {
+            src: "image.jpg",
+            name: "Pulseras Onduladas en Resina y Dorado",
+            desc: "Brazaletes con silueta ondulada en tono pastel, dorado brillante y vinotinto.",
+            price: 10.00
+        },
+        {
+            src: "pulseras.jpg",
+            name: "Set de Pulseras Marmoladas Ámbar y Crema",
+            desc: "Brazaletes anchos en tonos ámbar, crema y arena con acabado marmolado.",
+            price: 10.00
+        }
     ];
     let currentPulseraIndex = 0;
 
-    function nextPulsera() {
-        currentPulseraIndex = (currentPulseraIndex + 1) % pulseraImages.length;
-        document.getElementById('pulsera-img').src = pulseraImages[currentPulseraIndex];
+    function renderPulsera() {
+        const item = pulseraItems[currentPulseraIndex];
+        const imgEl = document.getElementById('pulsera-img');
+        const titleEl = document.getElementById('pulsera-title');
+        const descEl = document.getElementById('pulsera-desc');
+        const priceEl = document.getElementById('pulsera-price');
+        if (imgEl) {
+            imgEl.src = item.src;
+            imgEl.alt = item.name;
+        }
+        if (titleEl) titleEl.textContent = item.name;
+        if (descEl) descEl.textContent = item.desc;
+        if (priceEl) priceEl.textContent = `${item.price.toFixed(2).replace('.', ',')} €`;
     }
 
-    function prevPulsera() {
-        currentPulseraIndex = (currentPulseraIndex - 1 + pulseraImages.length) % pulseraImages.length;
-        document.getElementById('pulsera-img').src = pulseraImages[currentPulseraIndex];
+    function nextPulsera(e) {
+        if (e) e.stopPropagation();
+        currentPulseraIndex = (currentPulseraIndex + 1) % pulseraItems.length;
+        renderPulsera();
     }
 
-    // Galería deslizante para Earcuffs
-    const earcuffImages = [
-        "11.jpg",
-        "1'.jpg",
-        "9.jpg",
-        "earcuff 1 sf 8.jpg",
-        "earcuff 1 sf 6.jpg",
-        "earcuff 1 5.jpg",
-        "earcuff 1 sf 4.jpg",
-        "earcuff 1 sf 3.jpg",
-        "earcuff 1 sf 2.jpg",
-        "earcuff 1 sf.jpg"
-    ];[cite: 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+    function prevPulsera(e) {
+        if (e) e.stopPropagation();
+        currentPulseraIndex = (currentPulseraIndex - 1 + pulseraItems.length) % pulseraItems.length;
+        renderPulsera();
+    }
+
+    function addCurrentPulseraToCart() {
+        const item = pulseraItems[currentPulseraIndex];
+        addToCart(item.name, item.price);
+    }
+
+    // Galería deslizante para Earcuffs (10 modelos en la misma pestaña)
+    const earcuffItems = [
+        {
+            src: "11.jpg",
+            name: "Earcuff Plateado Acanalado",
+            desc: "Acabado plateado con textura acanalada. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "1'.jpg",
+            name: "Earcuff Plateado Texturizado",
+            desc: "Diseño orgánico en plata brillante. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "9.jpg",
+            name: "Earcuff Dorado Segmentado",
+            desc: "Estilo dorado con relieves definidos. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf 8.jpg",
+            name: "Earcuff Dorado Acanalado",
+            desc: "Acabado dorado brillante con líneas acanaladas. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf 6.jpg",
+            name: "Earcuff Plateado Liso",
+            desc: "Diseño minimalista y curvo en tono plateado. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 5.jpg",
+            name: "Earcuff Plateado Trenzado",
+            desc: "Acabado plateado entorchado de estilo moderno. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf 4.jpg",
+            name: "Earcuff Dorado Trenzado",
+            desc: "Diseño dorado entorchado con brillo elegante. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf 3.jpg",
+            name: "Earcuff Dorado Liso",
+            desc: "Silueta curva clásica en dorado pulido. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf 2.jpg",
+            name: "Earcuff Plateado con Relieve",
+            desc: "Textura punteada en plata brillante. Sin perforación.",
+            price: 3.00
+        },
+        {
+            src: "earcuff 1 sf.jpg",
+            name: "Earcuff Dorado con Relieve",
+            desc: "Textura punteada en tono dorado cálido. Sin perforación.",
+            price: 3.00
+        }
+    ];
     let currentEarcuffIndex = 0;
 
-    function nextEarcuff() {
-        currentEarcuffIndex = (currentEarcuffIndex + 1) % earcuffImages.length;
-        document.getElementById('earcuff-img').src = earcuffImages[currentEarcuffIndex];
+    function renderEarcuff() {
+        const item = earcuffItems[currentEarcuffIndex];
+        const imgEl = document.getElementById('earcuff-img');
+        const titleEl = document.getElementById('earcuff-title');
+        const descEl = document.getElementById('earcuff-desc');
+        const priceEl = document.getElementById('earcuff-price');
+        const counterEl = document.getElementById('earcuff-counter');
+
+        if (imgEl) {
+            imgEl.src = item.src;
+            imgEl.alt = item.name;
+        }
+        if (titleEl) titleEl.textContent = item.name;
+        if (descEl) descEl.textContent = item.desc;
+        if (priceEl) priceEl.textContent = `${item.price.toFixed(2).replace('.', ',')} €`;
+        if (counterEl) counterEl.textContent = `${currentEarcuffIndex + 1} / ${earcuffItems.length}`;
     }
 
-    function prevEarcuff() {
-        currentEarcuffIndex = (currentEarcuffIndex - 1 + earcuffImages.length) % earcuffImages.length;
-        document.getElementById('earcuff-img').src = earcuffImages[currentEarcuffIndex];
+    function nextEarcuff(e) {
+        if (e) e.stopPropagation();
+        currentEarcuffIndex = (currentEarcuffIndex + 1) % earcuffItems.length;
+        renderEarcuff();
+    }
+
+    function prevEarcuff(e) {
+        if (e) e.stopPropagation();
+        currentEarcuffIndex = (currentEarcuffIndex - 1 + earcuffItems.length) % earcuffItems.length;
+        renderEarcuff();
+    }
+
+    function addCurrentEarcuffToCart() {
+        const item = earcuffItems[currentEarcuffIndex];
+        addToCart(item.name, item.price);
     }
 
     function toggleCart() {
